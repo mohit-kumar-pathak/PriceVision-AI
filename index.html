@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Predictor</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+        }
+
+        .card {
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        h1 {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .btn-custom {
+            background: #667eea;
+            color: white;
+            border-radius: 10px;
+        }
+
+        .btn-custom:hover {
+            background: #5a67d8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+
+    <div class="card shadow p-4 w-75">
+
+        <h1 class="text-center mb-4">🏠 House Price Prediction</h1>
+
+        <form action="/predict" method="post">
+
+            <!-- Basic Inputs -->
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <input class="form-control" name="area" placeholder="Area (sq ft)" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <input class="form-control" name="bedrooms" placeholder="Bedrooms" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <input class="form-control" name="bathrooms" placeholder="Bathrooms" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <input class="form-control" name="stories" placeholder="Stories" required>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- Dropdowns -->
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+                    <select class="form-select" name="mainroad">
+                        <option value="">Main Road</option>
+                        <option>yes</option>
+                        <option>no</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <select class="form-select" name="guestroom">
+                        <option value="">Guest Room</option>
+                        <option>yes</option>
+                        <option>no</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <select class="form-select" name="basement">
+                        <option value="">Basement</option>
+                        <option>yes</option>
+                        <option>no</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <select class="form-select" name="hotwaterheating">
+                        <option value="">Hot Water</option>
+                        <option>yes</option>
+                        <option>no</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <select class="form-select" name="airconditioning">
+                        <option value="">Air Conditioning</option>
+                        <option>yes</option>
+                        <option>no</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <input class="form-control" name="parking" placeholder="Parking">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <select class="form-select" name="prefarea">
+                        <option value="">Preferred Area</option>
+                        <option>yes</option>
+                        <option>no</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <select class="form-select" name="furnishing">
+                        <option value="">Furnishing</option>
+                        <option value="furnished">Furnished</option>
+                        <option value="semi-furnished">Semi-Furnished</option>
+                        <option value="unfurnished">Unfurnished</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Button -->
+            <button class="btn btn-custom w-100 mt-3">Predict Price</button>
+
+        </form>
+
+        <!-- Output -->
+        {% if prediction_text %}
+            <div class="alert alert-success mt-4 text-center">
+                {{ prediction_text }}
+            </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
